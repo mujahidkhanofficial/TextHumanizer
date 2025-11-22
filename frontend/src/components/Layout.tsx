@@ -68,7 +68,13 @@ export default function Layout() {
     const isDashboard = location.pathname === '/dashboard';
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col relative overflow-hidden">
+        <div className="min-h-screen flex flex-col relative overflow-hidden">
+            {/* Background Elements */}
+            <div className="fixed inset-0 pointer-events-none">
+                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-500/30 rounded-full blur-[120px] animate-pulse" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/30 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
+            </div>
+
             {/* History Sidebar */}
             <HistorySidebar
                 sessions={historySessions}
@@ -80,18 +86,25 @@ export default function Layout() {
             />
 
             {/* Header */}
-            <header className="bg-white shadow-sm relative z-10">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
-                    <h1 className="text-xl font-bold text-indigo-600">AI Text Humanizer</h1>
+            <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/5 border-b border-white/10">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+                    <div className="flex items-center space-x-2">
+                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                            <span className="text-white font-bold text-lg">AI</span>
+                        </div>
+                        <h1 className="text-xl font-bold text-white tracking-wide text-glow">Text Humanizer</h1>
+                    </div>
+
                     <div className="flex items-center space-x-4">
                         {isDashboard && (
-                            <Button variant="ghost" size="sm" onClick={() => setShowHistory(true)}>
+                            <Button variant="ghost" size="sm" onClick={() => setShowHistory(true)} className="text-white/80 hover:text-white hover:bg-white/10">
                                 <History className="w-4 h-4 mr-2" />
                                 History
                             </Button>
                         )}
-                        <span className="text-sm text-gray-700 border-l pl-4">Welcome, {user?.name}</span>
-                        <Button variant="outline" size="sm" onClick={logout}>
+                        <div className="h-6 w-px bg-white/10 mx-2" />
+                        <span className="text-sm text-white/60">Welcome, <span className="text-white font-medium">{user?.name}</span></span>
+                        <Button variant="glass" size="sm" onClick={logout} className="ml-4">
                             Logout
                         </Button>
                     </div>
@@ -99,7 +112,7 @@ export default function Layout() {
             </header>
 
             {/* Main Content */}
-            <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 overflow-y-auto">
+            <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
                 <Outlet context={{ selectedSession, refreshHistory } satisfies LayoutContextType} />
             </main>
         </div>

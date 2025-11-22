@@ -50,7 +50,7 @@ export const humanize = async (req: Request, res: Response, next: NextFunction) 
 
         console.error('[HUMANIZE] Analyzing input text...');
         // Calculate input score
-        const inputAnalysis = analyzeText(text);
+        const inputAnalysis = await analyzeText(text);
         console.error('[HUMANIZE] Input analysis complete, calling AI service...');
 
         // Call AI Service
@@ -58,7 +58,7 @@ export const humanize = async (req: Request, res: Response, next: NextFunction) 
         console.error('[HUMANIZE] AI service returned result');
 
         // Calculate output score
-        const outputAnalysis = analyzeText(result.text);
+        const outputAnalysis = await analyzeText(result.text);
 
         // Save Session
         const session = await prisma.session.create({

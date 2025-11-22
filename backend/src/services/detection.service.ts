@@ -22,12 +22,27 @@ const AI_PHRASES = [
     'realm of',
 ];
 
-export const analyzeText = (text: string): DetectionResult => {
+import { detectAI } from './ai.service';
+
+export const analyzeText = async (text: string): Promise<DetectionResult> => {
+    // 1. Try AI Detection first (most accurate)
+    try {
+        const aiResult = await detectAI(text);
+        return {
+            score: aiResult.score,
+            confidence: aiResult.confidence,
+            indicators: aiResult.indicators
+        };
+    } catch (error) {
+        console.warn('AI Detection failed, falling back to heuristics:', error);
+    }
+
+    // 2. Fallback to Heuristics
     let score = 0;
     const indicators: string[] = [];
     const lowerText = text.toLowerCase();
 
-    // 1. Check for common AI phrases
+    // Check for common AI phrases
     let phraseCount = 0;
     AI_PHRASES.forEach((phrase) => {
         if (lowerText.includes(phrase)) {
@@ -37,9 +52,9 @@ export const analyzeText = (text: string): DetectionResult => {
             }
         }
     });
-    score += Math.min(phraseCount * 10, 40); // Max 40 points for phrases
+    score += Math.min(phraseCount * 10, 40);
 
-    // 2. Check for sentence length uniformity (AI tends to be very uniform)
+    // Check for sentence length uniformity
     const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0);
     if (sentences.length > 0) {
         const lengths = sentences.map((s) => s.trim().split(/\s+/).length);
@@ -47,38 +62,19 @@ export const analyzeText = (text: string): DetectionResult => {
         const variance = lengths.reduce((a, b) => a + Math.pow(b - avgLength, 2), 0) / lengths.length;
         const stdDev = Math.sqrt(variance);
 
-        // Low standard deviation means uniform sentence length -> likely AI
         if (stdDev < 5 && sentences.length > 3) {
             score += 20;
             indicators.push('Uniform sentence structure');
         }
     }
 
-    // 3. Vocabulary diversity (Type-Token Ratio)
+    // Vocabulary diversity check (simplified)
     const words = text.trim().split(/\s+/);
-    if (words.length > 50) {
-        const uniqueWords = new Set(words.map((w) => w.toLowerCase()));
-        const ttr = uniqueWords.size / words.length;
-
-        // AI often has high vocabulary diversity but sometimes repetitive structures.
-        // This is a weak signal, but low TTR is definitely not AI (usually).
-        // Let's say extremely high TTR might be suspicious in some contexts, but actually
-        // AI tends to be "average".
-        // Let's invert: if it's too perfect grammar-wise (hard to check with regex).
-
-        // Instead, let's check for lack of "human" imperfections (informal words)
-        // if not in academic mode.
-        // For now, we'll stick to a base score.
-    }
-
-    // 4. Perplexity approximation (very rough)
-    // Longer words average
     const avgWordLength = words.reduce((a, b) => a + b.length, 0) / words.length;
     if (avgWordLength > 6) {
-        score += 10; // Slightly more formal/complex
+        score += 10;
     }
 
-    // Base score adjustment
     score = Math.min(Math.max(score, 0), 100);
 
     let confidence: 'low' | 'medium' | 'high' = 'low';

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { toast } from 'sonner';
+import { Sparkles } from 'lucide-react';
 import { InputSection } from '../components/Humanizer/InputSection';
 import { OutputSection } from '../components/Humanizer/OutputSection';
 import { SettingsPanel } from '../components/Humanizer/SettingsPanel';
@@ -82,18 +83,20 @@ export default function Dashboard() {
     };
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-8 animate-fade-in">
             {/* Settings */}
-            <SettingsPanel
-                mode={mode}
-                setMode={setMode}
-                settings={settings}
-                setSettings={setSettings}
-            />
+            <div className="glass-panel rounded-3xl p-6">
+                <SettingsPanel
+                    mode={mode}
+                    setMode={setMode}
+                    settings={settings}
+                    setSettings={setSettings}
+                />
+            </div>
 
             {/* Editor Area */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[600px]">
-                <div className="bg-white p-4 rounded-lg shadow-sm border flex flex-col">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-[650px]">
+                <div className="glass-panel p-6 rounded-3xl flex flex-col transition-all duration-300 hover:bg-white/5">
                     <InputSection
                         text={text}
                         setText={setText}
@@ -101,19 +104,29 @@ export default function Dashboard() {
                         isDetecting={isDetecting}
                         detectionResult={detectionResult}
                     />
-                    <div className="mt-4">
+                    <div className="mt-6">
                         <Button
-                            className="w-full"
+                            className="w-full h-14 text-lg font-semibold shadow-lg shadow-blue-500/20 hover:shadow-blue-500/40 transition-all duration-300"
                             size="lg"
                             onClick={handleHumanize}
                             disabled={!text || isHumanizing}
                         >
-                            {isHumanizing ? 'Humanizing...' : 'Humanize Text'}
+                            {isHumanizing ? (
+                                <span className="flex items-center gap-2">
+                                    <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                                    Humanizing...
+                                </span>
+                            ) : (
+                                <span className="flex items-center gap-2">
+                                    <Sparkles className="w-5 h-5" />
+                                    Humanize Text
+                                </span>
+                            )}
                         </Button>
                     </div>
                 </div>
 
-                <div className="bg-white p-4 rounded-lg shadow-sm border flex flex-col">
+                <div className="glass-panel p-6 rounded-3xl flex flex-col transition-all duration-300 hover:bg-white/5">
                     <OutputSection
                         originalText={text}
                         humanizedText={humanizedText}

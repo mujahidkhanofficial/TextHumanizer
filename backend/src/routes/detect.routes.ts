@@ -4,13 +4,13 @@ import { protect } from '../middleware/auth.middleware';
 
 const router = express.Router();
 
-router.post('/', protect, (req: Request, res: Response) => {
+router.post('/', protect, async (req: Request, res: Response) => {
     const { text } = req.body;
     if (!text) {
         return res.status(400).json({ status: 'fail', message: 'Text is required' });
     }
 
-    const result = analyzeText(text);
+    const result = await analyzeText(text);
 
     res.status(200).json({
         status: 'success',
