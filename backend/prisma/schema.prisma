@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password      String
+  name          String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  sessions      Session[]
+  apiUsage      ApiUsage?
+  
+  @@map("users")
+}
+
+model Session {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  inputText     String    @db.Text
+  outputText    String    @db.Text
+  mode          String
+  settings      Json
+  
+  inputScore    Float?
+  outputScore   Float?
+  
+  createdAt     DateTime  @default(now())
+  
+  @@map("sessions")
+  @@index([userId, createdAt])
+}
+
+model ApiUsage {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  dailyCount    Int       @default(0)
+  lastReset     DateTime  @default(now())
+  totalCount    Int       @default(0)
+  
+  @@map("api_usage")
+}
