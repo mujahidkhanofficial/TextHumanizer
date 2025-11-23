@@ -37,11 +37,7 @@ export interface HumanizeResponse {
     provider: 'gemini' | 'groq';
 }
 
-export interface DetectionResult {
-    score: number;
-    confidence: 'low' | 'medium' | 'high';
-    indicators: string[];
-}
+
 
 export interface ApiUsage {
     dailyCount: number;

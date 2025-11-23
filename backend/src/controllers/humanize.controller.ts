@@ -4,7 +4,6 @@ import { z } from 'zod';
 import { humanizeText } from '../services/ai.service';
 import { AppError } from '../utils/errors';
 import { HumanizationMode } from '../utils/prompts';
-import { analyzeText } from '../services/detection.service';
 
 const prisma = new PrismaClient();
 
@@ -44,21 +43,15 @@ export const humanize = async (req: Request, res: Response, next: NextFunction) 
             });
         }
 
-        if (apiUsage.dailyCount >= 10) { // Free tier limit
-            return next(new AppError('Daily limit reached. Please upgrade or try again tomorrow.', 429));
-        }
+        // if (apiUsage.dailyCount >= 10) { // Free tier limit
+        //     return next(new AppError('Daily limit reached. Please upgrade or try again tomorrow.', 429));
+        // }
 
-        console.error('[HUMANIZE] Analyzing input text...');
-        // Calculate input score
-        const inputAnalysis = await analyzeText(text);
-        console.error('[HUMANIZE] Input analysis complete, calling AI service...');
+        console.error('[HUMANIZE] Calling AI service...');
 
         // Call AI Service
         const result = await humanizeText(text, mode as HumanizationMode, settings);
         console.error('[HUMANIZE] AI service returned result');
-
-        // Calculate output score
-        const outputAnalysis = await analyzeText(result.text);
 
         // Save Session
         const session = await prisma.session.create({
@@ -68,8 +61,8 @@ export const humanize = async (req: Request, res: Response, next: NextFunction) 
                 outputText: result.text,
                 mode,
                 settings: settings as any, // Prisma Json type
-                inputScore: inputAnalysis.score,
-                outputScore: outputAnalysis.score,
+                inputScore: 0, // AI Score removed
+                outputScore: 0, // AI Score removed
             },
         });
 
@@ -88,8 +81,8 @@ export const humanize = async (req: Request, res: Response, next: NextFunction) 
             data: {
                 original: text,
                 humanized: result.text,
-                inputScore: inputAnalysis.score,
-                outputScore: outputAnalysis.score,
+                inputScore: 0, // AI Score removed
+                outputScore: 0, // AI Score removed
                 sessionId: session.id,
                 provider: result.provider,
             },
@@ -97,6 +90,12 @@ export const humanize = async (req: Request, res: Response, next: NextFunction) 
     } catch (err: any) {
         console.error('[HUMANIZE] Error occurred:', err.message);
         console.error('[HUMANIZE] Error stack:', err.stack);
+
+        // Log to file
+        const logFile = require('path').join(process.cwd(), 'backend-debug.log');
+        const timestamp = new Date().toISOString();
+        require('fs').appendFileSync(logFile, `[${timestamp}] [CONTROLLER ERROR] ${err.message}\n${err.stack}\n`);
+
         if (err instanceof z.ZodError) {
             return next(new AppError(err.issues[0].message, 400));
         }

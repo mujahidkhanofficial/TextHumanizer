@@ -84,4 +84,5 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
 
 app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
+    console.log(`[SYSTEM] Server restarted at ${new Date().toISOString()}`);
 });

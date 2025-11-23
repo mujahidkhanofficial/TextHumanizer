@@ -8,7 +8,7 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                default: "bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)]",
+                default: "bg-gradient-to-r from-indigo-500 via-purple-500 to-blue-500 text-white hover:from-indigo-600 hover:via-purple-600 hover:to-blue-600 shadow-[0_0_30px_rgba(99,102,241,0.5)] hover:shadow-[0_0_40px_rgba(99,102,241,0.7)]",
                 glass: "glass-button text-white",
                 destructive:
                     "bg-red-500/20 text-red-200 border border-red-500/30 hover:bg-red-500/30",

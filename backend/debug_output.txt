@@ -1,0 +1,22 @@
+--- Starting AI Service Debug Tests ---
+CWD: D:\My Projects\AI Text Humanizer\backend
+Gemini Key: Missing
+Groq Key: Present
+
+1. Testing Detection Consistency (3 runs)...
+
+Run 1: Detecting...
+Score: 85
+
+Run 2: Detecting...
+Score: 85
+
+Run 3: Detecting...
+Score: 85
+
+--- Consistency Check ---
+Scores: 85, 85, 85
+SUCCESS: Scores are identical.
+
+4. Testing Rate Limit Handling (Rapid Requests)...
+SUCCESS: All rapid requests completed (Retries worked).

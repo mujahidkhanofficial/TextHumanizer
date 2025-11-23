@@ -1,22 +1,13 @@
 import React from 'react';
-import { Button } from '../ui/Button';
-import { ScanSearch } from 'lucide-react';
-import type { DetectionResult } from '../../types';
 
 interface InputSectionProps {
     text: string;
     setText: (text: string) => void;
-    onDetect: () => void;
-    isDetecting: boolean;
-    detectionResult: DetectionResult | null;
 }
 
 export const InputSection: React.FC<InputSectionProps> = ({
     text,
     setText,
-    onDetect,
-    isDetecting,
-    detectionResult,
 }) => {
     const wordCount = text.trim().split(/\s+/).filter((w) => w.length > 0).length;
 
@@ -32,32 +23,6 @@ export const InputSection: React.FC<InputSectionProps> = ({
                 value={text}
                 onChange={(e) => setText(e.target.value)}
             />
-            <div className="flex justify-between items-center">
-                <Button
-                    variant="glass"
-                    onClick={onDetect}
-                    disabled={!text || isDetecting}
-                    className="text-white hover:bg-white/20"
-                >
-                    {isDetecting ? 'Checking...' : (
-                        <>
-                            <ScanSearch className="w-4 h-4 mr-2" />
-                            Check AI Score
-                        </>
-                    )}
-                </Button>
-                {detectionResult && (
-                    <div className="flex items-center space-x-3 bg-white/5 px-4 py-2 rounded-full border border-white/10">
-                        <span className="text-sm font-medium text-white/80">AI Score:</span>
-                        <span
-                            className={`text-lg font-bold ${detectionResult.score > 50 ? 'text-red-400' : 'text-green-400'
-                                }`}
-                        >
-                            {detectionResult.score}%
-                        </span>
-                    </div>
-                )}
-            </div>
         </div>
     );
 };

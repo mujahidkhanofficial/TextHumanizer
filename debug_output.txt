@@ -1,0 +1,10 @@
+--- Starting AI Service Debug Tests ---
+CWD: D:\My Projects\AI Text Humanizer
+Gemini Key: Missing
+Groq Key: Missing
+
+1. Baseline Detection (Original Text)...
+Baseline Detection Failed: Groq API key not found
+
+2. Testing Humanizer & Verification...
+Humanization Test Failed: AI service unavailable

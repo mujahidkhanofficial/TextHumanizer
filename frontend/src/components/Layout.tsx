@@ -69,12 +69,6 @@ export default function Layout() {
 
     return (
         <div className="min-h-screen flex flex-col relative overflow-hidden">
-            {/* Background Elements */}
-            <div className="fixed inset-0 pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-500/30 rounded-full blur-[120px] animate-pulse" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/30 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
-            </div>
-
             {/* History Sidebar */}
             <HistorySidebar
                 sessions={historySessions}
@@ -88,11 +82,11 @@ export default function Layout() {
             {/* Header */}
             <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/5 border-b border-white/10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
-                    <div className="flex items-center space-x-2">
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
-                            <span className="text-white font-bold text-lg">AI</span>
+                    <div className="flex items-center space-x-3">
+                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-blue-500 flex items-center justify-center shadow-lg" style={{ boxShadow: '0 0 30px rgba(99, 102, 241, 0.5)' }}>
+                            <span className="text-white font-bold text-xl">AI</span>
                         </div>
-                        <h1 className="text-xl font-bold text-white tracking-wide text-glow">Text Humanizer</h1>
+                        <h1 className="text-2xl font-bold text-white tracking-wide text-neon">Text Humanizer</h1>
                     </div>
 
                     <div className="flex items-center space-x-4">

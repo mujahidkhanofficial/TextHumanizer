@@ -6,7 +6,7 @@ import { InputSection } from '../components/Humanizer/InputSection';
 import { OutputSection } from '../components/Humanizer/OutputSection';
 import { SettingsPanel } from '../components/Humanizer/SettingsPanel';
 import { humanizeService } from '../services/humanize.service';
-import type { HumanizationSettings, DetectionResult } from '../types';
+import type { HumanizationSettings } from '../types';
 import { Button } from '../components/ui/Button';
 import type { LayoutContextType } from '../components/Layout';
 
@@ -21,8 +21,6 @@ export default function Dashboard() {
         preserveTechnicalTerms: true,
     });
     const [isHumanizing, setIsHumanizing] = useState(false);
-    const [isDetecting, setIsDetecting] = useState(false);
-    const [detectionResult, setDetectionResult] = useState<DetectionResult | null>(null);
 
     // Load session from history when selected
     useEffect(() => {
@@ -31,13 +29,6 @@ export default function Dashboard() {
             setHumanizedText(selectedSession.outputText);
             setMode(selectedSession.mode);
             setSettings(selectedSession.settings);
-            if (selectedSession.inputScore !== undefined) {
-                setDetectionResult({
-                    score: selectedSession.inputScore,
-                    confidence: 'medium',
-                    indicators: [],
-                });
-            }
         }
     }, [selectedSession]);
 
@@ -51,34 +42,12 @@ export default function Dashboard() {
                 settings,
             });
             setHumanizedText(result.humanized);
-            if (result.inputScore !== undefined) {
-                setDetectionResult({
-                    score: result.inputScore,
-                    confidence: 'medium', // Simplified for now
-                    indicators: [],
-                });
-            }
             toast.success('Text humanized successfully!');
             refreshHistory();
         } catch (err: any) {
             toast.error(err.response?.data?.message || 'Failed to humanize text');
         } finally {
             setIsHumanizing(false);
-        }
-    };
-
-    const handleDetect = async () => {
-        if (!text) return;
-        setIsDetecting(true);
-        try {
-            const result = await humanizeService.detect(text);
-            setDetectionResult(result);
-            toast.success('Detection complete');
-        } catch (err) {
-            console.error('Detection failed', err);
-            toast.error('Failed to detect AI content');
-        } finally {
-            setIsDetecting(false);
         }
     };
 
@@ -100,9 +69,6 @@ export default function Dashboard() {
                     <InputSection
                         text={text}
                         setText={setText}
-                        onDetect={handleDetect}
-                        isDetecting={isDetecting}
-                        detectionResult={detectionResult}
                     />
                     <div className="mt-6">
                         <Button
